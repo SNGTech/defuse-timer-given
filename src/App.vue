@@ -5,7 +5,7 @@ import { loadState, saveState } from './storage'
 const RESET_CODE = '1337'
 
 // ---- state (persisted per browser in localStorage) ----
-const form = reactive({ m: '10', s: '0', cd: '2' })
+const form = reactive({ m: '25', s: '0', cd: '5' })
 const st = reactive({
   running: false, endAt: 0, remaining: 0, finished: false,
   coolStart: 0, coolUntil: 0, coolLen: 0
@@ -34,7 +34,7 @@ function cfg() {
 }
 function coolMs() {
   let v = parseFloat(String(form.cd))
-  if (isNaN(v)) v = 2
+  if (isNaN(v)) v = 5
   return Math.min(60, Math.max(0, v)) * 1000
 }
 function fmt(ms) {

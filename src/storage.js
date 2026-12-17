@@ -10,9 +10,9 @@ export function loadState() {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null')
     if (!d || typeof d !== 'object') return null
     return {
-      m: str(d.m, '10'),
+      m: str(d.m, '25'),
       s: str(d.s, '0'),
-      cd: str(d.cd, '2'),
+      cd: str(d.cd, '5'),
       running: !!d.running,
       endAt: num(d.endAt),
       remaining: num(d.remaining),
