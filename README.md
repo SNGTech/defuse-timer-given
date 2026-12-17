@@ -20,22 +20,23 @@ npm run dev        # http://localhost:5173
 npm run build      # outputs to dist/
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare
+
+`wrangler.toml` serves `dist/` as static assets, so the same config works for Cloudflare's Git builds and the CLI.
 
 **Option A — Git integration (dashboard)**
 
 1. Push this folder to a GitHub/GitLab repo.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
+2. Cloudflare dashboard → Workers & Pages → Create → Import a repository.
 3. Build settings:
-   - Framework preset: `Vue` (or `None`)
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy` (the default)
 
 **Option B — Wrangler CLI**
 
 ```bash
 npx wrangler login
-npm run deploy     # builds, then runs: wrangler pages deploy dist
+npm run deploy     # builds, then runs: wrangler deploy
 ```
 
 The project name comes from `wrangler.toml` (`timer-sh`); change it there if you like.
@@ -47,4 +48,3 @@ The project name comes from `wrangler.toml` (`timer-sh`); change it there if you
 - **+10s** — adds 10 seconds, then locks for the cooldown period
 
 Note: the reset code lives in client-side code, so it's a speed bump, not security.
-# defuse-timer-given
